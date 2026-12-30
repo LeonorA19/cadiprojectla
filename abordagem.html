@@ -35,12 +35,18 @@
     <div class="process-grid">
       <section class="process-item">
         <h3>Methodology and creative approach</h3>
+        <p>My background is in cinema, so I think and work with sound in a visual, narrative way. I started from the idea of building a narrative with sound alone, without images. The piece moves from an abstract world, with sources that are hard to identify, through a brief recognisable world (leaves, wind, a train) and back to abstraction. One impact returns three times and marks the transitions, and its effect changes with the context around it.</p>
       </section>
       <section class="process-item">
         <h3>Tools and technical decisions</h3>
+        <ul>
+          <li><strong>Recording.</strong> Two Zoom H6 recorders, both in XY stereo. One recorded performances and the other recorded sounds from outside, such as leaves and aircraft. All of this was recorded around the university, outside the ScratchBuilt studio.</li>
+          <li><strong>Editing and processing.</strong> Pro Tools. Some sources were heavily processed until they became hard to recognise, for example the caster chairs, the drone and the aircraft pitched down. The train drops about ten semitones until it disappears.</li>
+        </ul>
       </section>
       <section class="process-item">
         <h3>Experiments and results</h3>
+        <p>Two versions are shown below: the first draft (3:07) and the final version (3:30), which is the one analysed on the Work 01 page. The main lesson of the process was about limits: being restricted to the materials from class did not let me explore the composition the way I wanted. When I moved away from them, I found the narrative the piece was asking for.</p>
       </section>
     </div>
 
@@ -48,6 +54,8 @@
       <article class="experiment">
         <div>
           <p class="eyebrow">Experiment 01</p>
+          <h3>First draft</h3>
+          <p>The first complete version of the piece, 3:07 long. Here I was limited to the materials from class, and that limited how far I could take the composition.</p>
           <audio controls preload="none" aria-label="Listen to Experiment 01, Sound Composition">
             <source src="audio/CADI_Composition_Leonor.wav" type="audio/wav">
             Your browser does not support WAV audio.
@@ -57,6 +65,8 @@
       <article class="experiment">
         <div>
           <p class="eyebrow">Experiment 02</p>
+          <h3>Final version</h3>
+          <p>The final version, 3:30 long, analysed on the Work 01 page. Moving away from the class materials let me build the narrative the composition needed.</p>
           <audio controls preload="metadata" aria-label="Listen to the Sound Composition">
             <source src="audio/CADI_COMPOSITION_LA.wav" type="audio/wav">
             Your browser does not support WAV audio.
@@ -72,13 +82,97 @@
     <div class="process-grid">
       <section class="process-item">
         <h3>Methodology and creative approach</h3>
+        <p>I started from one question: what if the person watching a piece is also the one who plays it? An orchestra seating plan gave a layout that people already read spatially, with high strings on the left and low basses on the right, so gaze could play it without instructions.</p>
+        <p>I built the instrument in short cycles. I played each version myself and my notes from each test decided the next change. The video at the end is also a portrait of the performer: it is made of their own eyes and carries their name.</p>
       </section>
       <section class="process-item">
         <h3>Tools and technical decisions</h3>
+        <ul>
+          <li><strong>PsychoPy</strong> runs the screen, the keyboard and the timing.</li>
+          <li><strong>Webcam gaze.</strong> OpenCV and MediaPipe FaceMesh find the iris and the eyelids. A regression turns them into a screen position, learned from a 20-point calibration and checked with 5 validation points. I chose the laptop webcam over a dedicated eye tracker so anyone can play without special hardware, and accepted lower accuracy in exchange.</li>
+          <li><strong>Gaze filter.</strong> Small tremors are smoothed and real jumps pass almost at once.</li>
+          <li><strong>Real-time audio.</strong> A Python audio engine (44.1 kHz, 512-sample blocks) plays recorded instruments from the VSCO 2 Community Edition library, transposed by resampling, with a light reverb and a limiter.</li>
+          <li><strong>Video.</strong> After the performance the program replays the logged notes and gaze path, draws the frames and joins them to the recorded audio with ffmpeg (H.264 and AAC, 1280x720, 30 fps).</li>
+        </ul>
       </section>
       <section class="process-item">
         <h3>Experiments and results</h3>
+        <p>Seven experiments, each decided by what the previous test showed. They are listed below.</p>
       </section>
+    </div>
+
+    <div class="experiment-list">
+      <article class="experiment">
+        <div>
+          <p class="eyebrow">Experiment 01</p>
+          <h3>First playable version</h3>
+          <p>Eyes drawn by code and a basic map from gaze to pitch. The eyes were too big, the gaze was not accurate and the only way to stop was ESC. Changed to smaller eyes, a second eyes-only window, a name screen and a dedicated stop key.</p>
+        </div>
+      </article>
+      <article class="experiment">
+        <div>
+          <p class="eyebrow">Experiment 02</p>
+          <h3>Ending the piece with the gaze</h3>
+          <p>The piece ended by staring at a circle on screen. People could end it by accident. Removed it: the piece now ends by pressing F twice.</p>
+        </div>
+      </article>
+      <article class="experiment">
+        <div>
+          <p class="eyebrow">Experiment 03</p>
+          <h3>Sound that stopped</h3>
+          <p>A woodwind note could end in the middle of an audio block and make the audio engine fail, silencing everything after it. Fixed the engine so that one error cannot silence the rest.</p>
+        </div>
+      </article>
+      <article class="experiment">
+        <div>
+          <p class="eyebrow">Experiment 04</p>
+          <h3>Reaching the whole screen</h3>
+          <p>Analysing the video of my own session showed that the eyes rarely reached the left quarter of the screen or the bottom band. Changed to a 20-point calibration that reaches the edges, eyelid opening as an extra signal for looking down, and an automatic correction from the validation points.</p>
+        </div>
+      </article>
+      <article class="experiment">
+        <div>
+          <p class="eyebrow">Experiment 05</p>
+          <h3>Fewer notes</h3>
+          <p>With 15 notes per section the zones were narrower than the accuracy of the tracker. Changed to 10 notes per section, a wider hysteresis and a rehearsal mode before recording.</p>
+        </div>
+      </article>
+      <article class="experiment">
+        <div>
+          <p class="eyebrow">Experiment 06</p>
+          <h3>Acoustic sound</h3>
+          <p>The synthesised timbres sounded artificial. Replaced them with recorded orchestral instruments, then organised every section by register: low instruments on the right, high instruments on the left.</p>
+        </div>
+      </article>
+      <article class="experiment">
+        <div>
+          <p class="eyebrow">Experiment 07</p>
+          <h3>The performer’s own eyes</h3>
+          <p>The drawn eyes in the video did not include the performer. The video now uses crops of the performer’s own eyes from the webcam, kept only in memory during the session.</p>
+        </div>
+      </article>
+      <article class="experiment">
+        <div>
+          <p class="eyebrow">Session recording 01</p>
+          <h3>Test session, 29 December, 18:14</h3>
+          <p>Video generated by the program after my first full test session (0:48): the eyes in the video are my own eyes, captured by the webcam. At this stage the gaze was hard to control, mainly on the left side and at the bottom of the screen.</p>
+        </div>
+        <video class="project-video" controls preload="metadata" aria-label="Eye Orchestra, Test session, 29 December, 18:14">
+          <source src="video/work2-session-01.mp4" type="video/mp4">
+          Your browser does not support MP4 video.
+        </video>
+      </article>
+      <article class="experiment">
+        <div>
+          <p class="eyebrow">Session recording 02</p>
+          <h3>Test session, 29 December, 18:36</h3>
+          <p>Video from a second test session (1:44), after the first round of changes. Control was still difficult, and this recording led to the redesign of the calibration and the gaze tracking (experiment 04).</p>
+        </div>
+        <video class="project-video" controls preload="metadata" aria-label="Eye Orchestra, Test session, 29 December, 18:36">
+          <source src="video/work2-session-02.mp4" type="video/mp4">
+          Your browser does not support MP4 video.
+        </video>
+      </article>
     </div>
   </section>
 
