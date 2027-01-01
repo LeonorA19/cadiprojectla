@@ -81,3 +81,18 @@
     });
   }
 })();
+
+(() => {
+  const links = [...document.querySelectorAll(".subnav a[href^='#']")];
+  if (!links.length || !("IntersectionObserver" in window)) return;
+  const map = new Map(links.map((a) => [a.getAttribute("href").slice(1), a]));
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) {
+        links.forEach((a) => a.classList.remove("is-active"));
+        map.get(e.target.id).classList.add("is-active");
+      }
+    });
+  }, { rootMargin: "-20% 0px -70% 0px" });
+  map.forEach((_, id) => { const s = document.getElementById(id); if (s) io.observe(s); });
+})();

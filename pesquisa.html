@@ -3,14 +3,61 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="refresh" content="0; url=work2.html#research">
-<title>Moved · CADI · Leonor Aguilar</title>
-<script>
-var h = location.hash;
-location.replace(h === "#work1-process" ? "work1.html#process" : h === "#work2-process" ? "work2.html#process" : "work2.html#research");
-</script>
+<meta name="description" content="Research and references for Work 01 and Work 02: related artistic works and bibliography.">
+<title>Research · CADI · Leonor Aguilar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
-<body style="font-family:system-ui,sans-serif;background:#0b0b0c;color:#fff;padding:2rem">
-<p>This page moved. <a href="work2.html#research" style="color:#ff9a52">Continue</a>.</p>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="identity" href="index.html" aria-label="Leonor Aguilar — Home">
+    <strong>Leonor Aguilar</strong>
+    <span>Audio Computing and Interface Design</span>
+  </a>
+  <nav aria-label="Main">
+    <a href="index.html">Home</a>
+    <a href="work1.html">Sound Composition</a>
+    <a href="work2.html">Audiovisual Instrument</a>
+    <a href="abordagem.html">Process</a>
+    <a href="pesquisa.html" aria-current="page">Research</a>
+  </nav>
+</header>
+<main id="main" class="project-page">
+  <header class="project-heading">
+    <p class="eyebrow">Research</p>
+    <h1>Research and references</h1>
+    <p class="project-summary">The bibliography and related works behind both projects.</p>
+  </header>
+    <section class="content-section">
+    <p class="eyebrow">Artistic context</p>
+    <h2>Related artistic works</h2>
+    <ol class="reference-list">
+      <li><span class="reference-citation">Hornof, A. &amp; Sato, L. (2004). <em>EyeMusic: Making Music with the Eyes</em>. NIME 2004, Hamamatsu.</span><span><!-- TODO: add verified URL --> A long-running project in which a performer's eye movements, tracked by a dedicated eye tracker, drive both sound and images. The authors describe the eye as both a perceptual organ and a manipulator, which creates a feedback loop. It is the closest precedent to Eye Orchestra. The difference is that Eye Orchestra uses a laptop webcam, an orchestra layout that audiences already know how to read, and drops of light as the image.</span></li>
+      <li><span class="reference-citation">Vamvakousis, Z. &amp; Ramirez, R. (2016). <em>The EyeHarp: A gaze-controlled digital musical instrument</em>. Frontiers in Psychology, 7, 906.</span><span><!-- TODO: add verified URL --> A digital musical instrument played with the gaze. It is a reference for how gaze can be mapped to musical choices; Eye Orchestra accepts coarser control and uses the gaze to conduct the sections of an orchestra.</span></li>
+    </ol>
+  </section>
+
+  <section class="content-section">
+    <p class="eyebrow">Reading list</p>
+    <h2>Academic bibliography</h2>
+    <ol class="bibliography">
+      <li>
+        <span>Sá, A. &amp; Tanaka, A. (2022). Chapter 10 – A Parametric Model for Audio-Visual Instrument Design, Composition and Performance. <em>Live Visuals: History, Theory, Practice</em>.</span>
+        <span>Framework for Eye Orchestra's mapping: the gaze parameters (horizontal position, vertical position, speed) are linked to sound parameters (pitch, section and instrument, tempo, dynamics) and image parameters (the size and colour of the light drops), so one gesture shapes sound and image together.</span>
+      </li>
+    </ol>
+  </section>
+</main>
+<footer>
+  <nav class="project-footer-links" aria-label="More about this work">
+    <a href="abordagem.html">Process <span aria-hidden="true">↗</span></a>
+    <a href="pesquisa.html">Research <span aria-hidden="true">↗</span></a>
+  </nav>
+  <span>Lusófona University · CADI</span>
+  <span>Leonor Aguilar · 2026/27</span>
+</footer>
 </body>
 </html>
