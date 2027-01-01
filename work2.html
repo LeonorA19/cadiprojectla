@@ -27,7 +27,7 @@
     <p class="eyebrow">Work #2</p>
     <h1>Audiovisual Instrument</h1>
     <p class="project-summary">An instrument for audiovisual performance and composition.</p>
-    <p class="project-summary">Eye Orchestra is an instrument played with the eyes: the gaze of the person watching plays an orchestra and draws the music as eyes on screen.</p>
+    <p class="project-summary">Eye Orchestra is an instrument played with the eyes: the gaze of the person watching plays an orchestra and draws the music as light on screen.</p>
   </header>
 
   <section class="media-panel work2-media-panel" aria-labelledby="work2-media">
@@ -41,8 +41,8 @@
     <section class="content-section">
       <p class="eyebrow">Concept</p>
       <h2>Instrument and interaction</h2>
-      <p>Eye Orchestra turns the person watching into the performer. Sitting in front of a laptop, you look at a picture of an orchestra seating plan and your gaze plays it: where you look decides which instrument sounds, how high the note is and how fast the music moves. Each note you play makes an eye appear on screen, so the music is drawn by the same eyes that play it. At the end, the program renders a video made only of eyes and music, signed with the performer's name.</p>
-      <p>The instrument runs in PsychoPy and needs only the laptop webcam. Before playing, the performer types their name and calibrates the gaze with 20 points across the screen, then checks it with 5 validation points. A rehearsal mode allows trying the instrument without recording. Pressing G starts the recording and pressing F twice ends it, so the piece cannot be stopped by accident.</p>
+      <p>Eye Orchestra turns the person watching into the performer. Sitting in front of a laptop, you look at a picture of an orchestra seating plan and your gaze plays it: where you look decides which instrument sounds, how high the note is and how fast the music moves. Each note you play opens a drop of light in the colour of its section, so the music is drawn by the same gaze that plays it. At the end, the program renders a video of light and music, signed with the performer's name. Later versions of the video and the instrument are described on the <a href="abordagem.html#work2-process">Process page</a>.</p>
+      <p>The instrument runs in PsychoPy and needs only the laptop webcam. Before playing, the performer types their name and calibrates the gaze with 20 points across the screen, then checks it with 5 validation points. A rehearsal mode allows trying the instrument without recording. Pressing R starts the recording and pressing F twice ends it, so the piece cannot be stopped by accident. While playing, Z recentres the cursor (look at the middle of the screen and press it), A runs a quick 5-dot adjustment, C recalibrates and keys 1 to 4 change the mode. A recalibration during a recording is cut out of the audio and of the video, so the piece continues without a pause.</p>
     </section>
     <section class="content-section">
       <p class="eyebrow">Audiovisual mapping</p>
@@ -50,17 +50,30 @@
       <ul>
         <li><strong>Horizontal position.</strong> From left to right the pitch goes from high to low, like the seating of an orchestra.</li>
         <li><strong>Vertical position.</strong> From top to bottom the gaze selects the section: percussion, brass, woodwinds and strings.</li>
-        <li><strong>Gaze speed.</strong> It sets the time between notes, their length and loudness. Faster gaze gives larger eyes and wider ripples.</li>
+        <li><strong>Gaze speed.</strong> A slow gaze gives long, calm notes. A fast gaze gives quick, stronger notes, on a rhythmic grid that gets denser as the gaze speeds up.</li>
+        <li><strong>The dots as magnets.</strong> The cursor is pulled towards the dot that is playing, and the note only changes when the gaze clearly enters another dot. A note sounds at once when the gaze reaches a new dot.</li>
+        <li><strong>Sustained notes.</strong> Strings, woodwinds and brass keep sounding for as long as the gaze stays on their dot. Percussion is struck once per pulse.</li>
         <li><strong>Looking away from the camera for more than a second.</strong> Silence, and no new eyes.</li>
       </ul>
-      <p>Each section has 10 dots, one per note, on a pentatonic scale. Inside a section the instrument changes with the register, from low to high. Percussion: bass drum, timpani, marimba, xylophone and glockenspiel. Brass: tuba, trombone, horn and trumpet. Woodwinds: bassoon, clarinet, oboe, flute and piccolo. Strings: double bass, cellos, violas, violins and solo violin.</p>
-      <p>The sound comes from recorded acoustic instruments (the VSCO 2 Community Edition sample library), played in real time with a light reverb. Every note is logged, so sound and image stay in sync when the final video is rendered. In the video, each note births a close-up of the performer's own eye, captured by the webcam during the session. </p>
+      <p>Each section has 10 dots, one per note. Four modes, chosen with keys 1 to 4, change the scale of those notes: minor pentatonic, major pentatonic, Dorian and Lydian. Inside a section the instrument changes with the register, from low to high. Percussion: bass drum, timpani, marimba, xylophone and glockenspiel. Brass: tuba, trombone, horn and trumpet. Woodwinds: bassoon, clarinet, oboe, flute and piccolo. Strings: double bass, cellos, violas, violins and solo violin.</p>
+      <p>The sound comes from recorded acoustic instruments (the VSCO 2 Community Edition sample library), played in real time with a light reverb. Every note is logged, so sound and image stay in sync when the final video is rendered.</p>
+      <p>In the video, each note opens a drop of light in the original colour of its section. The lights fade slowly and leave a soft gradient behind, and a line drawn from the real waveform of the music travels through the drops. The drops are placed where the note sits on the stage (its pitch and its section), so the picture does not depend on small errors of the eye tracker. The video opens and closes with a half-second fade, carries the performer's name on the first and last cards and is rendered in 1920x1080.</p>
     </section>
     <section class="content-section">
       <p class="eyebrow">Outcome</p>
       <h2>Experiments and reflection</h2>
       <p>The result is a playable audiovisual instrument. Each session produces four files: the video (MP4), the audio (WAV), a CSV with every note played and a CSV with the gaze path.</p>
+      <p>The sound from each session can be reused. The piece planned for the end of the project uses the audio of several performances as material for a new composition, which is then turned into a video in the same visual language (see below).</p>
       <p>The main limit was the accuracy of webcam eye tracking, which is lower than that of a dedicated eye tracker. Early tests showed that the gaze often missed the intended spot, and that the left edge and the bottom of the screen were hard to reach. The design responded by reducing each section to 10 notes, calibrating all the way to the screen edges and adding a rehearsal mode, so the performer learns the instrument before recording. More detail is on the <a href="abordagem.html#work2-process">Process page</a>.</p>
+    </section>
+    <section class="content-section" id="work2-composition">
+      <p class="eyebrow">Final piece</p>
+      <h2>From performance to composition</h2>
+      <p>The last part of the project closes a loop. I perform the instrument in several sessions and keep the audio of each one. I then use those recordings as material to compose a new piece. The finished composition is given back to the software, which listens to it and makes a video in the same visual language as the performances.</p>
+      <p>A performance has a gaze that tells the program where every note is. A finished composition does not, so a separate program, <em>composition_video</em>, analyses the audio instead: it detects the attack of each note in five frequency bands, so that several instruments at the same time give several drops, and estimates the pitch of each attack. Pitch decides the horizontal position, from high on the left to low on the right, exactly like the stage. The character of the sound decides the section and the colour: noisy, broadband attacks count as percussion, and pitched notes are shared between brass, woodwinds and strings by register. The strength of the attack sets the size and brightness of the drop. From there the video is rendered by the same code as the performance videos.</p>
+      <p>The program also saves a CSV with every note it detected, so the analysis can be checked against what I hear.</p>
+      <!-- FINAL COMPOSITION: add here the title, duration, how it was composed and the video (video/work2-composition.mp4). -->
+      <p>The final composition and its video will be added here.</p>
     </section>
   </div>
 
