@@ -3,8 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Sound Composition: a sound piece, its creative process, analysis and reflection.">
-<title>Sound Composition · CADI · Leonor Aguilar</title>
+<meta name="description" content="Work 01 — Sound Composition: a 3 minute sound piece, its analysis and its process.">
+<title>Work 01 — Sound Composition · CADI · Leonor Aguilar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -16,10 +19,8 @@
   </a>
   <nav aria-label="Main">
     <a href="index.html">Home</a>
-    <a href="work1.html" aria-current="page">Sound Composition</a>
-    <a href="work2.html">Audiovisual Instrument</a>
-    <a href="abordagem.html">Process</a>
-    <a href="pesquisa.html">Research</a>
+    <a href="work1.html" aria-current="page">Work 01</a>
+    <a href="work2.html">Work 02</a>
   </nav>
 </header>
 <main id="main" class="project-page">
@@ -29,7 +30,11 @@
     <p class="project-summary">A 3 minute long sound piece originated from experiments in the ScratchBuilt Sound Lab.</p>
     <p class="project-summary">Ambivalent on the continuity-discontinuity scale, with long progressive continuous passages of processed, mostly unrecognisable sources punctuated by one impact that returns three times, its effect changing with context. The structure moves from an abstract world through a brief recognisable one and back again, ending in rising intensity without resolution.</p>
   </header>
-
+  <nav class="subnav" aria-label="On this page">
+    <a href="#listen">Listen</a>
+    <a href="#analysis">Analysis</a>
+    <a href="#process">Process</a>
+  </nav>
   <figure class="media-panel audio-player-panel" id="listen">
     <audio id="work1-audio" controls preload="metadata" aria-label="Listen to the Work 01 sound composition">
       <source src="audio/CADI_COMPOSITION_LA.wav" type="audio/wav">
@@ -58,12 +63,59 @@
     </section>
   </section>
 
+  <section id="process" class="content-section">
+    <p class="eyebrow">Process</p>
+    <h2>How it was made</h2>
+    <div class="process-grid">
+      <section class="process-item">
+        <h3>Methodology and creative approach</h3>
+        <p>My background is in cinema, so I think and work with sound in a visual, narrative way. I started from the idea of building a narrative with sound alone, without images. The piece moves from an abstract world, with sources that are hard to identify, through a brief recognisable world (leaves, wind, a train) and back to abstraction. One impact returns three times and marks the transitions, and its effect changes with the context around it.</p>
+      </section>
+      <section class="process-item">
+        <h3>Tools and technical decisions</h3>
+        <ul>
+          <li><strong>Recording.</strong> Two Zoom H6 recorders, both in XY stereo. One recorded performances and the other recorded sounds from outside, such as leaves and aircraft. All of this was recorded around the university, outside the ScratchBuilt studio.</li>
+          <li><strong>Editing and processing.</strong> Pro Tools. Some sources were heavily processed until they became hard to recognise, for example the caster chairs, the drone and the aircraft pitched down. The train drops about ten semitones until it disappears.</li>
+        </ul>
+      </section>
+      <section class="process-item">
+        <h3>Experiments and results</h3>
+        <p>Two versions are shown below: the first draft (3:07) and the final version (3:30), which is the one analysed on the Work 01 page. The main lesson of the process was about limits: being restricted to the materials from class did not let me explore the composition the way I wanted. When I moved away from them, I found the narrative the piece was asking for.</p>
+      </section>
+    </div>
+
+    <div class="experiment-list">
+      <article class="experiment">
+        <div>
+          <p class="eyebrow">Experiment 01</p>
+          <h3>First draft</h3>
+          <p>The first complete version of the piece, 3:07 long. Here I was limited to the materials from class, and that limited how far I could take the composition.</p>
+          <audio controls preload="none" aria-label="Listen to Experiment 01, Sound Composition">
+            <source src="audio/CADI_Composition_Leonor.wav" type="audio/wav">
+            Your browser does not support WAV audio.
+          </audio>
+        </div>
+      </article>
+      <article class="experiment">
+        <div>
+          <p class="eyebrow">Experiment 02</p>
+          <h3>Final version</h3>
+          <p>The final version, 3:30 long, analysed on the Work 01 page. Moving away from the class materials let me build the narrative the composition needed.</p>
+          <audio controls preload="metadata" aria-label="Listen to the Sound Composition">
+            <source src="audio/CADI_COMPOSITION_LA.wav" type="audio/wav">
+            Your browser does not support WAV audio.
+          </audio>
+        </div>
+      </article>
+    </div>
+  </section>
+
 </main>
 <footer>
-  <nav class="project-footer-links" aria-label="Related pages">
-    <a href="work2.html">Next project: Work 02 <span aria-hidden="true">→</span></a>
-    <a href="abordagem.html#work1-process">Work 01 process</a>
-    <a href="pesquisa.html">Research</a>
+  <nav class="project-footer-links" aria-label="Pages">
+    <a href="index.html">Home</a>
+    <a href="work1.html">Work 01</a>
+    <a href="work2.html">Work 02</a>
   </nav>
   <span>Lusófona University · CADI</span>
   <span>Leonor Aguilar · 2026/27</span>
